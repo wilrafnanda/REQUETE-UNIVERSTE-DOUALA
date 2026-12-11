@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: guichet_academique_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SQL_USER:-academic_user}
+      POSTGRES_PASSWORD: ${SQL_PASSWORD:-academic_pass}
+      POSTGRES_DB: ${SQL_DB_NAME:-academic_requests}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_USER:-academic_user} -d ${SQL_DB_NAME:-academic_requests}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

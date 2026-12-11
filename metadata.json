@@ -1,0 +1,6 @@
+{
+  "name": "Guichet Académique — Gestion des Requêtes Universitaires",
+  "description": "Plateforme universitaire de soumission, routage automatique, traitement, transfert et suivi des requêtes académiques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
