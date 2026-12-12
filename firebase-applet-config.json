@@ -3,6 +3,7 @@
   "appId": "1:391142786033:web:9b93eaa3523bd01a17ba50",
   "apiKey": "AIzaSyDn_B9ooFdLGQ6pqqWkx9beldc1OTewjzI",
   "authDomain": "optimum-cortex-d8spf.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-guichetacadmique-af0c386a-f836-405f-b8fa-84c472cdac7a",
   "storageBucket": "optimum-cortex-d8spf.firebasestorage.app",
   "messagingSenderId": "391142786033",
   "measurementId": "",

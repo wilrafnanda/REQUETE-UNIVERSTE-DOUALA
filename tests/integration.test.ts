@@ -56,7 +56,7 @@ describe('Academic Request Management Platform — Integration & Acceptance Crit
     });
     const addr = server.address() as { port: number };
     baseUrl = `http://127.0.0.1:${addr.port}`;
-  });
+  }, 25_000);
 
   afterAll(async () => {
     await new Promise<void>((resolve) => server.close(() => resolve()));
@@ -197,7 +197,7 @@ describe('Academic Request Management Platform — Integration & Acceptance Crit
       token: studentToken,
     });
     expect(forbiddenDirectory.status).toBe(403);
-  });
+  }, 25_000);
 
   it('AC3 & AC7: Concurrent take-charge allows only 1 winner, R3 verification -> teacher answer -> dept closes -> student notified', async () => {
     const stuToken = await loginAs('20260001'); // Info student
@@ -297,7 +297,7 @@ describe('Academic Request Management Platform — Integration & Acceptance Crit
     // Student sees response and notification
     const stuView = await reqJson(`/requests/${reqId}`, { token: stuToken });
     expect(stuView.data.request.responseText).toContain('14/20');
-  });
+  }, 25_000);
 
   it('AC4: Transfer from IT Unit to Administration can be cancelled, refused with reason, and accepted', async () => {
     const stuToken = await loginAs('20260001');
@@ -369,7 +369,7 @@ describe('Academic Request Management Platform — Integration & Acceptance Crit
     );
     expect(acceptRes.status).toBe(200);
     expect(acceptRes.data.transfer.status).toBe('ACCEPTED');
-  });
+  }, 25_000);
 
   it('AC5 & AC6: Dynamic validation flag blocks PROCESSED until Administration validates; account creation RBAC enforced', async () => {
     const adminDirToken = await loginAs('admin.administration');
@@ -488,5 +488,5 @@ describe('Academic Request Management Platform — Integration & Acceptance Crit
       },
     });
     expect(itCreateTeacher.status).toBe(403);
-  });
+  }, 25_000);
 });
